@@ -1,0 +1,138 @@
+jobs:
+  check-1:
+    name: pnpm client:lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: 63a16dbbca8cebbabe5db431ef7de3cf531b9134
+      - run: >
+          node -e "const p=require('./package.json'); console.log('node=' +
+          p.engines.node); console.log('pnpm=' + p.engines.pnpm);" >>
+          "$GITHUB_OUTPUT"
+        name: Read versions from package.json engines
+        id: versions
+      - uses: actions/setup-node@v7.2.0
+        name: Setup Node.js
+        with:
+          node-version: ${{ steps.versions.outputs.node }}
+      - uses: pnpm/action-setup@v6.1.1
+        name: Setup pnpm
+        with:
+          version: ${{ steps.versions.outputs.pnpm }}
+      - run: pnpm install --frozen-lockfile --filter @4gaboards/api-docs...
+        name: Install dependencies
+      - name: pnpm client:lint
+        run: pnpm client:lint
+  check-2:
+    name: pnpm server:lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: 63a16dbbca8cebbabe5db431ef7de3cf531b9134
+      - run: >
+          node -e "const p=require('./package.json'); console.log('node=' +
+          p.engines.node); console.log('pnpm=' + p.engines.pnpm);" >>
+          "$GITHUB_OUTPUT"
+        name: Read versions from package.json engines
+        id: versions
+      - uses: actions/setup-node@v7.2.0
+        name: Setup Node.js
+        with:
+          node-version: ${{ steps.versions.outputs.node }}
+      - uses: pnpm/action-setup@v6.1.1
+        name: Setup pnpm
+        with:
+          version: ${{ steps.versions.outputs.pnpm }}
+      - run: pnpm install --frozen-lockfile --filter @4gaboards/api-docs...
+        name: Install dependencies
+      - name: pnpm server:lint
+        run: pnpm server:lint
+  check-3:
+    name: pnpm packages:lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: 63a16dbbca8cebbabe5db431ef7de3cf531b9134
+      - run: >
+          node -e "const p=require('./package.json'); console.log('node=' +
+          p.engines.node); console.log('pnpm=' + p.engines.pnpm);" >>
+          "$GITHUB_OUTPUT"
+        name: Read versions from package.json engines
+        id: versions
+      - uses: actions/setup-node@v7.2.0
+        name: Setup Node.js
+        with:
+          node-version: ${{ steps.versions.outputs.node }}
+      - uses: pnpm/action-setup@v6.1.1
+        name: Setup pnpm
+        with:
+          version: ${{ steps.versions.outputs.pnpm }}
+      - run: pnpm install --frozen-lockfile --filter @4gaboards/api-docs...
+        name: Install dependencies
+      - name: pnpm packages:lint
+        run: pnpm packages:lint
+  check-4:
+    name: pnpm client:ci:test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: 63a16dbbca8cebbabe5db431ef7de3cf531b9134
+      - run: >
+          node -e "const p=require('./package.json'); console.log('node=' +
+          p.engines.node); console.log('pnpm=' + p.engines.pnpm);" >>
+          "$GITHUB_OUTPUT"
+        name: Read versions from package.json engines
+        id: versions
+      - uses: actions/setup-node@v7.2.0
+        name: Setup Node.js
+        with:
+          node-version: ${{ steps.versions.outputs.node }}
+      - uses: pnpm/action-setup@v6.1.1
+        name: Setup pnpm
+        with:
+          version: ${{ steps.versions.outputs.pnpm }}
+      - run: pnpm install --frozen-lockfile --filter @4gaboards/api-docs...
+        name: Install dependencies
+      - name: pnpm client:ci:test
+        run: pnpm client:ci:test
+  check-5:
+    name: pnpm client:lang:test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: 63a16dbbca8cebbabe5db431ef7de3cf531b9134
+      - run: >
+          node -e "const p=require('./package.json'); console.log('node=' +
+          p.engines.node); console.log('pnpm=' + p.engines.pnpm);" >>
+          "$GITHUB_OUTPUT"
+        name: Read versions from package.json engines
+        id: versions
+      - uses: actions/setup-node@v7.2.0
+        name: Setup Node.js
+        with:
+          node-version: ${{ steps.versions.outputs.node }}
+      - uses: pnpm/action-setup@v6.1.1
+        name: Setup pnpm
+        with:
+          version: ${{ steps.versions.outputs.pnpm }}
+      - run: pnpm install --frozen-lockfile --filter @4gaboards/api-docs...
+        name: Install dependencies
+      - name: pnpm client:lang:test
+        run: pnpm client:lang:test
+name: Checks
+on:
+  push:
+    branches:
+      - checks/1201
+permissions:
+  contents: read
